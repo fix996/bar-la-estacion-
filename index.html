@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BAR LA ESTACIÓN</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Estilos minimalistas y modernos */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f5f0;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header minimalista */
+        header {
+            background: #fff;
+            padding: 30px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .logo-placeholder {
+            width: 120px;
+            height: 120px;
+            background: #e8e1d5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 2px dashed #aaa;
+            overflow: hidden;
+        }
+        
+        .logo-placeholder img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        
+        .logo-text {
+            text-align: left;
+        }
+        
+        .logo-title {
+            font-size: 2.8rem;
+            font-weight: 300;
+            color: #8B7355;
+            letter-spacing: 3px;
+        }
+        
+        .logo-subtitle {
+            font-size: 1rem;
+            color: #aaa;
+            margin-top: 5px;
+            font-style: italic;
+        }
+        
+        /* Navegación simple */
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: #8B7355;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        nav a:hover {
+            color: #6b5a3c;
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #8B7355;
+            transition: width 0.3s;
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        /* Hero section minimalista */
+        .hero {
+            height: 70vh;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                        url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+        
+        .hero-content {
+            max-width: 700px;
+            padding: 0 20px;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 300;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+        
+        .hero-text {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #8B7355;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: background 0.3s;
+            font-weight: 500;
+        }
+        
+        .btn:hover {
+            background: #6b5a3c;
+        }
+        
+        /* Productos con diseño de cuadrícula limpia */
+        .products {
+            padding: 80px 0;
+            background: #fff;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #8B7355;
+            font-weight: 300;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 2px;
+            background: #8B7355;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .product-card {
+            background: #f8f5f0;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .product-info {
+            padding: 25px;
+        }
+        
+        .product-name {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: #8B7355;
+        }
+        
+        .product-description {
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        /* Panel de administración discreto */
+        .admin-section {
+            padding: 80px 0;
+            background: #f0ece5;
+        }
+        
+        .admin-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+        
+        .admin-tabs {
+            display: flex;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .admin-tab {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            background: #f8f5f0;
+            cursor: pointer;
+            transition: background 0.3s;
+            border: none;
+            font-size: 1rem;
+        }
+        
+        .admin-tab.active {
+            background: white;
+            border-bottom: 2px solid #8B7355;
+        }
+        
+        .admin-content {
+            padding: 30px;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #666;
+            font-weight: 500;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        .form-input:focus {
+            border-color: #8B7355;
+            outline: none;
+        }
+        
+        .admin-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .admin-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s;
+            flex: 1;
+        }
+        
+        .btn-primary {
+            background: #8B7355;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #6b5a3c;
+        }
+        
+        .btn-secondary {
+            background: #ddd;
+            color: #333;
+        }
+        
+        .btn-secondary:hover {
+            background: #ccc;
+        }
+        
+        .btn-danger {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: #c0392b;
+        }
+        
+        /* Información del local */
+        .info-section {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .info-card {
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .info-icon {
+            font-size: 2.5rem;
+            color: #8B7355;
+            margin-bottom: 20px;
+        }
+        
+        .info-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #8B7355;
+        }
+        
+        .info-text {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        /* Footer limpio */
+        footer {
+            background: #333;
+            color: #fff;
+            padding: 50px 0 20px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .social-link {
+            color: #fff;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+        
+        .social-link:hover {
+            color: #8B7355;
+        }
+        
+        .copyright {
+            margin-top: 30px;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .logo-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .admin-buttons {
+                flex-direction: column;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header con espacio para tu logo -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-container">
+                    <div class="logo-placeholder">
+                        <!-- Aquí puedes agregar tu imagen de logo -->
+                        <!-- Reemplaza el texto con: <img src="logo-bar-estacion.jpg" alt="BAR LA ESTACIÓN"> -->
+                         <img src="logo bar estacion.jpg" alt="BAR LA ESTACIÓN"> 
+                        
+                    </div>
+                    <div class="logo-text">
+                        <h1 class="logo-title">BAR LA ESTACIÓN</h1>
+                        <p class="logo-subtitle"></p>
+                    </div>
+                </div>
+                
+                <nav>
+                    <ul>
+                        <li><a href="#productos">Productos</a></li>
+                        <li><a href="#horarios">Horarios</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                        <li><a href="#admin">Admin</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Experiencias que perduran</h1>
+            <p class="hero-text">Un lugar donde el tiempo se detiene y los sabores se disfrutan</p>
+            <a href="#productos" class="btn">Ver nuestra carta</a>
+        </div>
+    </section>
+    
+    <!-- Productos -->
+    <section class="products" id="productos">
+        <div class="container">
+            <h2 class="section-title">Nuestros Productos</h2>
+            <div class="product-grid" id="product-grid">
+                <!-- Producto 1 -->
+                <div class="product-card" id="product-1">
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Café" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Café Especial</h3>
+                        <p class="product-description">Selección premium de granos arábicos tostados artesanalmente para un sabor intenso y equilibrado.</p>
+                        <p class="product-price">$20.000</p>
+                    </div>
+                </div>
+                
+                <!-- Producto 2 -->
+                <div class="product-card" id="product-2">
+                    <img src="https://res.cloudinary.com/dgplfqjls/image/upload/v1758991347/imagen_2025-09-27_134222131_kizota.png" alt="Facturas" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">cafe con leche </h3>
+                        <p class="product-description">cafe con granos tostados con leche de almendra.</p>
+                        <p class="product-price">$15.000</p>
+                    </div>
+                </div>
+                
+                <!-- Producto 3 -->
+                <div class="product-card" id="product-3">
+                    <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Postre" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Torta Brownie</h3>
+                        <p class="product-description">Irresistible combinación de brownie húmedo con dulce de leche y crema chantilly.</p>
+                        <p class="product-price">$25.000</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Panel de Administración -->
+    <section class="admin-section" id="admin">
+        <div class="container">
+            <div class="admin-container">
+                <div class="admin-tabs">
+                    <button class="admin-tab active" data-tab="login">Acceso</button>
+                    <button class="admin-tab" data-tab="manage">Gestionar Productos</button>
+                </div>
+                
+                <div class="admin-content">
+                    <!-- Login Tab -->
+                    <div class="tab-content active" id="login-tab">
+                        <h3 style="margin-bottom: 20px; color: #8B7355;">Acceso Administrativo</h3>
+                        <div class="form-group">
+                            <label class="form-label" for="admin-email">Correo electrónico</label>
+                            <input type="email" id="admin-email" class="form-input" placeholder="admin@laestacion.com">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="admin-password">Contraseña</label>
+                            <input type="password" id="admin-password" class="form-input" placeholder="Ingresa tu contraseña">
+                        </div>
+                        <button class="admin-btn btn-primary" id="login-btn">Iniciar Sesión</button>
+                    </div>
+                    
+                    <!-- Management Tab (inicialmente oculto) -->
+                    <div class="tab-content" id="manage-tab">
+                        <h3 style="margin-bottom: 20px; color: #8B7355;">Gestión de Productos</h3>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="product-select">Seleccionar Producto</label>
+                            <select id="product-select" class="form-input">
+                                <option value="1">Café Especial</option>
+                                <option value="2">Facturas Artesanales</option>
+                                <option value="3">Torta Brownie</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="edit-product-name">Nombre del Producto</label>
+                            <input type="text" id="edit-product-name" class="form-input" placeholder="Nombre del producto">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="edit-product-description">Descripción</label>
+                            <textarea id="edit-product-description" class="form-input" placeholder="Descripción del producto" rows="3"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="edit-product-price">Precio ($)</label>
+                            <input type="number" id="edit-product-price" class="form-input" placeholder="Precio en pesos">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="edit-product-image">URL de la Imagen</label>
+                            <input type="text" id="edit-product-image" class="form-input" placeholder="URL de la imagen del producto">
+                        </div>
+                        
+                        <div class="admin-buttons">
+                            <button class="admin-btn btn-primary" id="update-product-btn">Actualizar</button>
+                            <button class="admin-btn btn-danger" id="delete-product-btn">Eliminar</button>
+                            <button class="admin-btn btn-secondary" id="new-product-btn">Nuevo Producto</button>
+                        </div>
+                        
+                        <!-- Formulario para nuevo producto (inicialmente oculto) -->
+                        <div id="new-product-form" style="display: none; margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee;">
+                            <h4 style="margin-bottom: 20px; color: #8B7355;">Agregar Nuevo Producto</h4>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="new-product-name">Nombre</label>
+                                <input type="text" id="new-product-name" class="form-input" placeholder="Nombre del nuevo producto">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="new-product-description">Descripción</label>
+                                <textarea id="new-product-description" class="form-input" placeholder="Descripción" rows="3"></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="new-product-price">Precio ($)</label>
+                                <input type="number" id="new-product-price" class="form-input" placeholder="Precio en pesos">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="new-product-image">URL de la Imagen</label>
+                                <input type="text" id="new-product-image" class="form-input" placeholder="URL de la imagen">
+                            </div>
+                            
+                            <div class="admin-buttons">
+                                <button class="admin-btn btn-primary" id="add-product-btn">Agregar</button>
+                                <button class="admin-btn btn-secondary" id="cancel-new-product-btn">Cancelar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Información del local -->
+    <section class="info-section" id="horarios">
+        <div class="container">
+            <h2 class="section-title">Nuestra Estación</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3 class="info-title">Horarios</h3>
+                    <p class="info-text">
+                        Lunes a Viernes: 7:00 - 20:00 hs<br>
+                        Sábados: 8:00 - 22:00 hs<br>
+                        Domingos: 9:00 - 18:00 hs
+                    </p>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3 class="info-title">Ubicación</h3>
+                    <p class="info-text">
+                        Alvear 420<br>
+                        Buenos Aires, Argentina<br>
+                        Tel: (011) 1234-5678
+                    </p>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3 class="info-title">Nuestra Filosofía</h3>
+                    <p class="info-text">
+                        Creemos en los detalles, en el trato personalizado y en ofrecer siempre la mejor calidad en cada producto que servimos.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer id="contacto">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h3 style="margin-bottom: 10px;">BAR LA ESTACIÓN</h3>
+                    <p>Donde cada visita es un viaje de sabores</p>
+                </div>
+                
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            
+            <p class="copyright">© 2023 BAR LA ESTACIÓN. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Funcionalidad de pestañas
+        document.querySelectorAll('.admin-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Remover clase active de todas las pestañas
+                document.querySelectorAll('.admin-tab').forEach(t => {
+                    t.classList.remove('active');
+                });
+                
+                // Agregar clase active a la pestaña clickeada
+                this.classList.add('active');
+                
+                // Ocultar todos los contenidos
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+                
+                // Mostrar el contenido correspondiente
+                const tabId = this.getAttribute('data-tab');
+                document.getElementById(`${tabId}-tab`).classList.add('active');
+            });
+        });
+        
+        // Funcionalidad del panel de administración
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elementos del DOM
+            const loginBtn = document.getElementById('login-btn');
+            const updateProductBtn = document.getElementById('update-product-btn');
+            const deleteProductBtn = document.getElementById('delete-product-btn');
+            const newProductBtn = document.getElementById('new-product-btn');
+            const addProductBtn = document.getElementById('add-product-btn');
+            const cancelNewProductBtn = document.getElementById('cancel-new-product-btn');
+            const newProductForm = document.getElementById('new-product-form');
+            
+            const productSelect = document.getElementById('product-select');
+            const editProductName = document.getElementById('edit-product-name');
+            const editProductDescription = document.getElementById('edit-product-description');
+            const editProductPrice = document.getElementById('edit-product-price');
+            const editProductImage = document.getElementById('edit-product-image');
+            
+            const newProductName = document.getElementById('new-product-name');
+            const newProductDescription = document.getElementById('new-product-description');
+            const newProductPrice = document.getElementById('new-product-price');
+            const newProductImage = document.getElementById('new-product-image');
+            
+            // Credenciales de administrador
+            const adminCredentials = {
+                email: "admin@laestacion.com",
+                password: "admin123"
+            };
+            
+            // Contador para nuevos productos
+            let productCounter = 3;
+            
+            // Función para formatear precios
+            function formatPrice(price) {
+                return '$' + parseInt(price).toLocaleString('es-AR');
+            }
+            
+            // Cargar datos del producto seleccionado
+            function loadProductData() {
+                const productId = productSelect.value;
+                const productCard = document.getElementById(`product-${productId}`);
+                
+                if (productCard) {
+                    editProductName.value = productCard.querySelector('.product-name').textContent;
+                    editProductDescription.value = productCard.querySelector('.product-description').textContent;
+                    
+                    // Obtener precio sin formato
+                    const priceText = productCard.querySelector('.product-price').textContent;
+                    const priceValue = priceText.replace('$', '').replace(/\./g, '');
+                    editProductPrice.value = parseInt(priceValue);
+                    
+                    editProductImage.value = productCard.querySelector('img').src;
+                }
+            }
+            
+            // Iniciar sesión
+            loginBtn.addEventListener('click', function() {
+                const email = document.getElementById('admin-email').value;
+                const password = document.getElementById('admin-password').value;
+                
+                if (email === adminCredentials.email && password === adminCredentials.password) {
+                    // Cambiar a la pestaña de gestión
+                    document.querySelector('[data-tab="manage"]').click();
+                    alert('Sesión iniciada correctamente');
+                } else {
+                    alert('Credenciales incorrectas');
+                }
+            });
+            
+            // Mostrar formulario para nuevo producto
+            newProductBtn.addEventListener('click', function() {
+                newProductForm.style.display = 'block';
+            });
+            
+            // Cancelar nuevo producto
+            cancelNewProductBtn.addEventListener('click', function() {
+                newProductForm.style.display = 'none';
+                newProductName.value = '';
+                newProductDescription.value = '';
+                newProductPrice.value = '';
+                newProductImage.value = '';
+            });
+            
+            // Agregar nuevo producto
+            addProductBtn.addEventListener('click', function() {
+                if (newProductName.value && newProductDescription.value && newProductPrice.value && newProductImage.value) {
+                    productCounter++;
+                    
+                    // Crear nuevo elemento de producto
+                    const newProduct = document.createElement('div');
+                    newProduct.className = 'product-card';
+                    newProduct.id = `product-${productCounter}`;
+                    
+                    newProduct.innerHTML = `
+                        <img src="${newProductImage.value}" alt="${newProductName.value}" class="product-image">
+                        <div class="product-info">
+                            <h3 class="product-name">${newProductName.value}</h3>
+                            <p class="product-description">${newProductDescription.value}</p>
+                            <p class="product-price">${formatPrice(newProductPrice.value)}</p>
+                        </div>
+                    `;
+                    
+                    // Agregar a la grilla
+                    document.getElementById('product-grid').appendChild(newProduct);
+                    
+                    // Agregar opción al selector
+                    const newOption = document.createElement('option');
+                    newOption.value = productCounter;
+                    newOption.textContent = newProductName.value;
+                    productSelect.appendChild(newOption);
+                    
+                    // Limpiar formulario y ocultarlo
+                    newProductName.value = '';
+                    newProductDescription.value = '';
+                    newProductPrice.value = '';
+                    newProductImage.value = '';
+                    newProductForm.style.display = 'none';
+                    
+                    alert('Producto agregado correctamente');
+                } else {
+                    alert('Por favor, complete todos los campos');
+                }
+            });
+            
+            // Actualizar producto
+            updateProductBtn.addEventListener('click', function() {
+                const productId = productSelect.value;
+                const productCard = document.getElementById(`product-${productId}`);
+                
+                if (productCard) {
+                    // Actualizar nombre
+                    productCard.querySelector('.product-name').textContent = editProductName.value;
+                    
+                    // Actualizar descripción
+                    productCard.querySelector('.product-description').textContent = editProductDescription.value;
+                    
+                    // Actualizar precio
+                    productCard.querySelector('.product-price').textContent = formatPrice(editProductPrice.value);
+                    
+                    // Actualizar imagen
+                    if (editProductImage.value) {
+                        productCard.querySelector('img').src = editProductImage.value;
+                        productCard.querySelector('img').alt = editProductName.value;
+                    }
+                    
+                    // Actualizar opción en el selector
+                    const option = productSelect.querySelector(`option[value="${productId}"]`);
+                    if (option) {
+                        option.textContent = editProductName.value;
+                    }
+                    
+                    alert('Producto actualizado correctamente');
+                }
+            });
+            
+            // Eliminar producto
+            deleteProductBtn.addEventListener('click', function() {
+                const productId = productSelect.value;
+                const productCard = document.getElementById(`product-${productId}`);
+                
+                if (productCard && confirm('¿Está seguro de que desea eliminar este producto?')) {
+                    productCard.remove();
+                    
+                    // Eliminar opción del selector
+                    const option = productSelect.querySelector(`option[value="${productId}"]`);
+                    if (option) {
+                        option.remove();
+                    }
+                    
+                    // Seleccionar el primer producto disponible
+                    if (productSelect.options.length > 0) {
+                        productSelect.value = productSelect.options[0].value;
+                        loadProductData();
+                    } else {
+                        // Limpiar formulario si no hay productos
+                        editProductName.value = '';
+                        editProductDescription.value = '';
+                        editProductPrice.value = '';
+                        editProductImage.value = '';
+                    }
+                    
+                    alert('Producto eliminado correctamente');
+                }
+            });
+            
+            // Cargar datos cuando se cambia la selección
+            productSelect.addEventListener('change', loadProductData);
+            
+            // Cargar datos iniciales
+            loadProductData();
+        });
+    </script>
+</body>
+</html>
